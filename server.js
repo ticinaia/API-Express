@@ -1,4 +1,3 @@
-// server.js - Ponto de entrada da API
 const express = require('express');
 const app = express();
 const PORT = 3000;
@@ -11,14 +10,11 @@ const produtosRoutes = require('./src/routes/produtosRoutes');
 const clientesRoutes = require('./src/routes/clientesRoutes');
 const pedidosRoutes  = require('./src/routes/pedidosRoutes');
 
-// Registra as rotas
+// Registra as rotas no Express
 app.use('/produtos', produtosRoutes);
 app.use('/clientes', clientesRoutes);
 app.use('/pedidos',  pedidosRoutes);
 
-// ─────────────────────────────────────────────
-// ROTA RAIZ: Documentação de todos os endpoints
-// ─────────────────────────────────────────────
 app.get('/', (req, res) => {
   res.json({
     nome: 'API de Vendas - UNAMA',
